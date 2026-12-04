@@ -18,11 +18,6 @@ src/main.ts tsconfig.json
 #### How to Compile and Run
 1.	Compile TypeScript files into JavaScript: npx tsc
 2.	Run the compiled program in the console: node dist/main.js
-#### Features Implemented
-•	Base Product class with encapsulated price and formatted display details.
-•	PhysicalProduct subclass with weight formatting in kilograms, 10% tax calculation, manual discount method via DiscountableProduct interface, and automatic 15% bulk weight discount for items over 5 kg.
-•	DigitalProduct subclass with file size formatting in megabytes and 0% tax calculation.
-•	Utility modules for calculating tax polymorphically and sorting products by price or name.
 
 ## Reflexion
 In my inventory tracker code, TypeScript enforces type safety by checking every variable, property, and function input before the program runs. For example, inside the Product class in src/models/Product.ts, I defined sku as string, name as string, and price as number. Because of these rules, TypeScript stops me immediately in Visual Studio Code if I accidentally type a word instead of a number for the price when creating a new Laptop Pro or Standing Desk in src/main.ts. Also, in src/utils/taxCalculator.ts, the calculateTax function only accepts a Product object and guarantees it will return a number. Similarly, the DiscountableProduct interface in src/interfaces/DiscountableProduct.ts forces PhysicalProduct to include an applyDiscount method that accepts a number. This prevents silly mistakes, catches broken connections between files early, and makes sure all parts of my inventory system fit together safely without crashing at runtime.
